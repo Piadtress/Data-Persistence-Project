@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -11,21 +12,24 @@ public class MainManager : MonoBehaviour
     public Rigidbody Ball;
 
     public Text ScoreText;
+    public Text TopScoreText;
     public GameObject GameOverText;
-    
+
     private bool m_Started = false;
     private int m_Points;
-    
+
     private bool m_GameOver = false;
 
-    
-    // Start is called before the first frame update
     void Start()
     {
+        TopScoreRecorder.Instance.LoadTopScorer();
+        ShowNickName();
+        UpdateTopScore();
+
         const float step = 0.6f;
         int perLine = Mathf.FloorToInt(4.0f / step);
-        
-        int[] pointCountArray = new [] {1,1,2,2,5,5};
+
+        int[] pointCountArray = new[] { 1, 1, 2, 2, 5, 5 };
         for (int i = 0; i < LineCount; ++i)
         {
             for (int x = 0; x < perLine; ++x)
@@ -42,7 +46,12 @@ public class MainManager : MonoBehaviour
     {
         if (!m_Started)
         {
-            if (Input.GetKeyDown(KeyCode.Space))
+            if (Keyboard.current.escapeKey.wasPressedThisFrame)
+            {
+                SceneManager.LoadScene(0);
+            }
+
+            if (Keyboard.current.spaceKey.wasPressedThisFrame)
             {
                 m_Started = true;
                 float randomDirection = Random.Range(-1.0f, 1.0f);
@@ -55,7 +64,7 @@ public class MainManager : MonoBehaviour
         }
         else if (m_GameOver)
         {
-            if (Input.GetKeyDown(KeyCode.Space))
+            if (Keyboard.current.spaceKey.wasPressedThisFrame)
             {
                 SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
             }
@@ -65,12 +74,34 @@ public class MainManager : MonoBehaviour
     void AddPoint(int point)
     {
         m_Points += point;
-        ScoreText.text = $"Score : {m_Points}";
+        if (MenuMainBridge.Instance.nickName != null)
+            ScoreText.text = $"{MenuMainBridge.Instance.nickName} Score: {m_Points}";
+    }
+    void ShowNickName()
+    {
+        if (MenuMainBridge.Instance.nickName != null)
+            ScoreText.text = $"{MenuMainBridge.Instance.nickName} Score: {m_Points}";
+    }
+    void UpdateTopScore()
+    {
+        if (TopScoreRecorder.Instance.topScorer != null)
+            TopScoreText.text = $"Top Score: {TopScoreRecorder.Instance.topScorer.nickName} {TopScoreRecorder.Instance.topScorer.score}";
+    }
+    void CheckTopScore()
+    {
+        if (m_Points > MenuMainBridge.Instance.topScoreScore)
+        {
+            MenuMainBridge.Instance.score = m_Points;
+            TopScoreRecorder.Instance.SaveTopScorer();
+            Debug.Log("New Top Score");
+        }
     }
 
     public void GameOver()
     {
+        CheckTopScore();
         m_GameOver = true;
+        m_Started = false;
         GameOverText.SetActive(true);
     }
 }
