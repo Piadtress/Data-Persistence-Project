@@ -7,6 +7,14 @@ using UnityEngine.UI;
 public class MainMenuHandler : MonoBehaviour
 {
     public TMP_InputField textBox;
+    public TMP_Text topScoreText;
+
+    private void Start()
+    {
+        TopScoreRecorder.Instance.LoadTopScorer();
+        if (TopScoreRecorder.Instance.topScorer != null)
+            topScoreText.text = $"Top Score: {TopScoreRecorder.Instance.topScorer.nickName} {TopScoreRecorder.Instance.topScorer.score}";
+    }
 
     private void Update()
     {

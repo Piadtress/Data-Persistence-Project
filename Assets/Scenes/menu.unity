@@ -309,6 +309,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuMainBridge
   nickName: 
+  topScoreNickName: 
+  score: 0
+  topScoreScore: 0
 --- !u!4 &650450899
 Transform:
   m_ObjectHideFlags: 0
@@ -633,6 +636,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenuHandler
   textBox: {fileID: 1702009497}
+  topScoreText: {fileID: 1485424888}
 --- !u!1 &1307118629
 GameObject:
   m_ObjectHideFlags: 0
@@ -1199,7 +1203,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Top Score: 0'
+  m_text: 'Top Score:'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -1323,6 +1327,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f906134eb03e9194e82729941307590b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TopScoreRecorder
+  topScorer:
+    nickName: 
+    score: 0
 --- !u!1 &1702009495
 GameObject:
   m_ObjectHideFlags: 0
